@@ -1,25 +1,21 @@
 <template>
-  <div v-if="productCategories">
-    <CategoryShowAllCategories :categories="productCategories" />
-  </div>
-  <div v-else>
-    <SpinnerLoadingSpinner />
+  <div class="flex justify-center items-center">
+    <CategoryShowAll />
   </div>
 </template>
 
-<script>
-import FETCH_ALL_CATEGORIES_QUERY from '@/apollo/queries/FETCH_ALL_CATEGORIES_QUERY.gql'
-
-export default {
-  layout: 'Layout',
-  apollo: {
-    productCategories: {
-      prefetch: true,
-      query: FETCH_ALL_CATEGORIES_QUERY,
+<script setup>
+useHead({
+  title: "Categories",
+  titleTemplate: "%s - Nuxt 3 Woocommerce",
+  meta: [
+    { name: "viewport", content: "width=device-width, initial-scale=1" },
+    {
+      hid: "description",
+      name: "description",
+      content: "Nuxt 3 Woocommerce",
     },
-  },
-  head: {
-    title: 'NuxtJS WooCommerce - Categories',
-  },
-}
+  ],
+  link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+});
 </script>
